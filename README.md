@@ -19,9 +19,9 @@
 | --- | --- | --- |
 | 函数题（type 6） | ✅ | 只提交函数实现，自动拼接裁判程序 |
 | 编程题（type 7） | ✅ | 完整 C 代码，支持任意语言（默认 C (gcc)） |
+| 填空题（type 4） | ✅ | 行内 `input/textarea` 填空，答案 JSON 数组批量写入 |
+| 程序填空题（type 5） | ✅ | 同上，填空位置在程序代码里 |
 | 单选题（type 2） | ✅ | 整页读取题干 → Agent 判断答案 → 批量勾选 + 保存 |
-| 填空题（type 4） | ❌ | 页面结构不同，未自动化 |
-| 程序填空题（type 5） | ❌ | 同上 |
 
 ## 前置条件
 
@@ -60,7 +60,9 @@ node <skill>/scripts/pta.mjs sets
 node <skill>/scripts/pta.mjs index <setId>
 node <skill>/scripts/pta.mjs fetch <setId>
 
-# 5. 写解：solutions/6_<pid>.c（函数题）或 solutions/7_<pid>.c（编程题）
+# 5. 写解：
+#    solutions/6_<pid>.c / 7_<pid>.c  函数题 / 编程题（C 源码）
+#    solutions/4_<pid>.json / 5_<pid>.json  填空题 / 程序填空题（JSON 字符串数组，按空顺序）
 #    可以自己写，也可以让 Agent 开 subagent 分组写（见 references/solver-brief.md）
 
 # 6. 生成任务并提交
@@ -103,6 +105,8 @@ node <skill>/scripts/pta.mjs choice <setId> answers.json
 │   ├── tasks-<setId>.json      # 待提交任务
 │   └── results-<setId>.json    # 提交状态记录
 ├── solutions/
+│   ├── 4_<pid>.json            # 填空题答案（JSON 字符串数组）
+│   ├── 5_<pid>.json            # 程序填空题答案（JSON 字符串数组）
 │   ├── 6_<pid>.c               # 函数题解答
 │   └── 7_<pid>.c               # 编程题解答
 └── edge-profile/               # 浏览器独立 profile（登录态持久化）

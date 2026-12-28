@@ -25,6 +25,24 @@
 全部完成后汇报：写了哪些文件、哪些题拿不准（题号+原因）。不要修改 problems-{SET_ID}.json，不要碰其他 type 的文件。
 ```
 
+## 填空题 / 程序填空题简报模板（type 4 / 5）
+
+```
+你是 C 语言题解写手。工作目录 {WORK}
+
+任务：为 PTA 题目集「{SET_NAME}」的 {填空题|程序填空题}（题号 {FROM_NO} 到 {TO_NO}，共 {N} 道）写答案。
+
+步骤：
+1. 读 {WORK}/.pta/problems-{SET_ID}.json，过滤 type === {4|5}，text 里每个空标成【空1】【空2】…。
+2. 每道题写 {WORK}/solutions/{4|5}_<pid>.json，内容为 JSON 字符串数组，第 i 项对应【空i】应填的代码片段（原样文本，不要带题面里已有的前缀/后缀）。
+   例：代码为 【空1】=fopen("output.txt",【空2】);  → ["fp", "\"r\""]
+3. 需要自己补全整段上下文的（如 4-1 的循环体），根据题面代码语义推断每个空。
+4. 检查数组长度 === 题面【空N】的最大编号；不要多写、不要少写。
+5. 写完后用 node -e "JSON.parse(require('fs').readFileSync('<file>'))" 校验每个 JSON 文件语法。
+
+完成后汇报：文件列表、空数、拿不准的题。不要改 problems JSON，不要碰其他 type 的文件。
+```
+
 ## 主线 agent 在 subagent 返回后要做的事
 
 1. `test -f solutions/<type>_<pid>.c` 核对文件齐全（文件名 `<type>_<pid>.c`）。
