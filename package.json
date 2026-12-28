@@ -1,0 +1,13 @@
+{
+  "name": "pta-homework-skill",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "PTA (拼题A) 题目集自动化流程 skill：CDP 接管浏览器、索引、抓题面、提交、验收",
+  "scripts": {
+    "pta": "node scripts/pta.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
